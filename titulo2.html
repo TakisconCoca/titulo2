@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>XAT.COM/WANDERFUL</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: url("https://xatimg.com/image/oGYppprOwSJf.png") no-repeat center center fixed;
+    background-size: cover; /* Hace que la imagen cubra toda la pantalla */
+  }
+
+  /* Contenedor general (texto + botón) */
+  .text-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 60px; /* Ajusta según el espacio bajo la línea negra */
+    position: relative;
+    background: transparent;
+  }
+
+  /* Texto */
+  #animText {
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    flex: 1;
+    color: white;
+    background: transparent;
+  }
+
+  /* Botón minimalista y transparente */
+  #effectBtn {
+    position: absolute;
+    right: 10px;  
+    background: transparent;
+    border: none;
+    color: #aaa; /* Gris tenue */
+    font-size: 12px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  #effectBtn:hover {
+    color: #fff; /* Se ilumina al pasar el mouse */
+  }
+
+  /* ====== EFECTOS ====== */
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  @keyframes fadeOut { from {opacity:1;} to {opacity:0;} }
+  @keyframes slideIn { from {transform:translateX(-100%);} to {transform:translateX(0);} }
+  @keyframes slideOut { from {transform:translateX(0);} to {transform:translateX(100%);} }
+  @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);} }
+  @keyframes zoomIn { from {transform:scale(0);} to {transform:scale(1);} }
+  @keyframes zoomOut { from {transform:scale(1);} to {transform:scale(0);} }
+  @keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.2);} }
+  @keyframes glow { from{text-shadow:0 0 5px #fff;} to{text-shadow:0 0 20px #6a0dad;} }
+  @keyframes flip { from{transform:rotateY(0);} to{transform:rotateY(360deg);} }
+  @keyframes rotate { from{transform:rotate(0);} to{transform:rotate(360deg);} }
+  @keyframes wave { 0%,100%{letter-spacing:2px;}50%{letter-spacing:10px;} }
+  @keyframes colorChange {0%{color:red;}25%{color:yellow;}50%{color:lime;}75%{color:cyan;}100%{color:magenta;}}
+  @keyframes typing { from{width:0;} to{width:100%;} }
+  @keyframes shake {0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);} }
+  @keyframes swing {20%{transform:rotate(15deg);}40%{transform:rotate(-10deg);}60%{transform:rotate(5deg);}80%{transform:rotate(-5deg);}100%{transform:rotate(0);} }
+  @keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.3);} }
+  @keyframes blink {50%{opacity:0;} }
+  @keyframes rainbow {0%{color:red;}20%{color:orange;}40%{color:yellow;}60%{color:green;}80%{color:blue;}100%{color:purple;} }
+
+  /* Clases dinámicas */
+  .effect1 {animation: fadeIn 2s infinite alternate;}
+  .effect2 {animation: fadeOut 2s infinite alternate;}
+  .effect3 {animation: slideIn 2s infinite alternate;}
+  .effect4 {animation: slideOut 2s infinite alternate;}
+  .effect5 {animation: bounce 1s infinite;}
+  .effect6 {animation: zoomIn 2s infinite alternate;}
+  .effect7 {animation: zoomOut 2s infinite alternate;}
+  .effect8 {animation: pulse 1.5s infinite;}
+  .effect9 {animation: glow 1.5s infinite alternate;}
+  .effect10 {animation: flip 2s infinite linear;}
+  .effect11 {animation: rotate 4s infinite linear;}
+  .effect12 {animation: wave 2s infinite alternate;}
+  .effect13 {animation: colorChange 3s infinite;}
+  .effect14 {overflow:hidden;white-space:nowrap;border-right:2px solid white;width:0;animation: typing 3s steps(20,end) infinite alternate;}
+  .effect15 {animation: shake 0.5s infinite;}
+  .effect16 {animation: swing 2s infinite;}
+  .effect17 {animation: heartbeat 1.5s infinite;}
+  .effect18 {animation: blink 1s infinite;}
+  .effect19 {animation: rainbow 2s infinite;}
+  .effect20 {animation: glow 1s infinite alternate, rainbow 4s infinite;}
+</style>
+</head>
+<body>
+
+<!-- Texto + botón -->
+<div class="text-container">
+  <div id="animText" class="effect1">XAT.COM/WANDERFUL</div>
+  <button id="effectBtn" onclick="changeEffect()">⚡</button>
+</div>
+
+<script>
+  let effect = 1;
+  function changeEffect(){
+    const text = document.getElementById("animText");
+    text.className = "";
+    effect++;
+    if(effect > 20) effect = 1;
+    text.classList.add("effect" + effect);
+  }
+</script>
+
+</body>
+</html>
